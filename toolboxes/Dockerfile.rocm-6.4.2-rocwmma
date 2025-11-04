@@ -38,7 +38,7 @@ RUN find /opt/llama.cpp/build -type f -name 'lib*.so*' -exec cp {} /usr/lib64/ \
 
 
 # runtime
-FROM registry.fedoraproject.org/fedora-minimal:rawhide
+FROM registry.fedoraproject.org/fedora:rawhide AS runtime
 
 # runtime deps (same rocm packages; no build toolchain)
 RUN microdnf -y --nodocs --setopt=install_weak_deps=0 install \
